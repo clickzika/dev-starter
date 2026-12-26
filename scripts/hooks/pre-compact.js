@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * PreCompact Hook - Save state marker before context compaction
+ * PreCompact Hook - Log the compaction and say what the summary must keep
  * Cross-platform (Windows, macOS, Linux)
  *
  * Logs compaction event to memory/compaction-log.txt so you can see
@@ -37,7 +37,14 @@ function main() {
   const timestamp = getTimestamp();
   appendFile(logPath, `[${timestamp}] Context compaction triggered\n`);
 
-  process.stderr.write('[PreCompact] State saved before compaction\n');
+  // On exit 0, Claude Code uses this stdout as instructions for the summary.
+  process.stdout.write([
+    'Keep in the summary: the goal and its success criteria; the current workflow, gate and task;',
+    'the git branch and files changed; decisions made and why; approvals the user gave or refused;',
+    'what was tried and failed; the next step.',
+    'Drop raw file contents, command output and subagent transcripts that can be read again from disk.',
+    'After compaction, read memory/progress.json and memory/lessons.md before continuing.',
+  ].join('\n') + '\n');
   process.exit(0);
 }
 

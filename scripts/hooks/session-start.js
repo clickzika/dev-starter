@@ -68,9 +68,23 @@ function main() {
     parts.push('## DevStarter Session Resume');
     if (progress.workflow) parts.push(`Workflow: ${progress.workflow}`);
     if (progress.status) parts.push(`Status: ${progress.status}`);
-    if (progress.last_completed) parts.push(`Last done: ${progress.last_completed}`);
-    if (progress.next_step) parts.push(`Next: ${progress.next_step}`);
+    const done = progress.completed_tasks;
+    const lastDone = Array.isArray(done) ? done[done.length - 1] : progress.last_completed;
+    const next = progress.next_task || progress.next_step;
+    if (progress.gate !== undefined) parts.push(`Gate: ${progress.gate}`);
+    if (progress.phase) parts.push(`Phase: ${progress.phase}`);
+    if (lastDone) parts.push(`Last done: ${lastDone}`);
+    if (progress.current_task) parts.push(`Current: ${progress.current_task}`);
+    if (next) parts.push(`Next: ${next}`);
     if (progress.branch) parts.push(`Branch: ${progress.branch}`);
+    parts.push('');
+  }
+
+  // Load lessons (what worked / what broke) — newest entries are at the end
+  const lessons = readFile(path.join(projectDir, 'memory', 'lessons.md'));
+  if (lessons) {
+    parts.push('## Lessons (memory/lessons.md)');
+    parts.push(lessons.length > 1500 ? '...(older entries omitted)\n' + lessons.slice(-1500) : lessons);
     parts.push('');
   }
 

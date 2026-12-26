@@ -98,6 +98,7 @@ If Track B depends on Track A output (e.g. API response shape), complete Track A
   Follow the MANDATORY HTML examples in `~/.claude/agents/devstarter-uxui.md`.
   NEVER output text descriptions — always output actual rendered HTML components.
 - All docs MUST use `~/.claude/templates/docs/document-template.html` as the base template.
+- Projects with a UI MUST follow `~/.claude/sdlc/devstarter-design-standard.md`. Take the theme from the existing code first; propose changes, do not restyle without approval.
 
 ### Rule 9 — Ask ONE Question at a Time
 **NEVER ask multiple questions in one message.**
@@ -466,7 +467,8 @@ When user types "manual":
 2. Proceed to Phase 5 with normal per-task flow
 
 ⚠️ AUTOPILOT in Phase 5: If `autopilot_mode=true` — no announcements between tasks,
-no per-task stops, silent blocker handling (fix and continue), silent cron resume.
+no per-task stops, blocker handling per
+"Autopilot Mode" in devstarter-agent-base.md, silent cron resume.
 Next human interaction: final delivery gate only.
 
 ---

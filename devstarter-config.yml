@@ -45,6 +45,16 @@ ai:
   model: claude-sonnet-4-6
   # For LiteLLM proxy: provider: litellm, provider_url: http://localhost:4000
 
+review:
+  core_paths:              # a person reads these line by line
+    - "agents/shared/**"
+    - "scripts/hooks/**"
+    - "scripts/publish.sh"
+    - "install.sh"
+    - "update.sh"
+    - "uninstall.sh"
+    - "setup.sh"
+
 model_management:
   # Model IDs — update here when Anthropic releases new versions
   haiku:  claude-haiku-4-5-20251001    # Fast + cheap — mechanical tasks

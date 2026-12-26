@@ -57,8 +57,9 @@ GATE 2 — Architecture & Design        ← HARD STOP: user must approve before 
   Security  → docs/security-design.html (threat model, OWASP, auth architecture)
   DevOps    → docs/infrastructure-guide.html (cloud arch, CI/CD, deploy, monitoring)
   QA        → docs/test-strategy.html (test plan, coverage, environments)
-  UX/UI     → docs/prototype/index.html + docs/prototype/components.html
-              (read CLAUDE.md Q22-Q26 design prefs → design tokens → wireframes → component library)
+  UX/UI     → docs/design-tokens.css + docs/uxui.html + docs/prototype/
+              (follow ~/.claude/sdlc/devstarter-design-standard.md: read Q22-Q26 →
+               Art Direction gate → tokens → component library → mockup screens)
   PM        → docs/project-plan.html (epics, milestones, timeline, risks, RACI)
 
   **If Q3.1 = 2 (existing API) — Client-Only docs + API Request Spec:**
@@ -67,7 +68,8 @@ GATE 2 — Architecture & Design        ← HARD STOP: user must approve before 
   Security  → docs/security-design.html (frontend security: XSS, CSRF, token storage)
   DevOps    → docs/infrastructure-guide.html (frontend deploy only)
   QA        → docs/test-strategy.html (frontend tests + API integration tests)
-  UX/UI     → docs/prototype/index.html + docs/prototype/components.html
+  UX/UI     → docs/design-tokens.css + docs/uxui.html + docs/prototype/
+              (follow ~/.claude/sdlc/devstarter-design-standard.md, if the project has a UI)
   PM        → docs/project-plan.html
 
   Skip: DBA (no database), docs/database-design.html (no schema)
@@ -123,6 +125,8 @@ GATE 2 — Architecture & Design        ← HARD STOP: user must approve before 
      → Follow the MANDATORY HTML examples in agents/devstarter-uxui.md
 
   COMPLETION CHECK:
+  If the project has a UI, these must also exist (see devstarter-design-standard.md):
+    docs/design-tokens.css, docs/uxui.html, and one docs/prototype/*.html per screen
   If Q3.1 = 1: All 11 files must exist:
     docs/index.html (Document Portal — from template),
     docs/brd.html, docs/srs.html, docs/database-design.html,

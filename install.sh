@@ -24,17 +24,30 @@ BRANCH="main"
 TMP_DIR="$(mktemp -d 2>/dev/null || mktemp -d -t 'devstarter')"
 
 # ─── Parse arguments ──────────────────────────────
-# Usage: bash install.sh [--profile minimal|standard|full] [--hooks]
+# Usage: bash install.sh [--profile minimal|standard|full] [--hooks] [--yes] [--project <dir>]
 # Default profile: standard
-# --hooks: also install Node.js lifecycle hooks into ~/.claude/settings.json
+# --hooks:   also install Node.js lifecycle hooks into settings.json
+# --yes:     no questions — skip the setup wizard (CI, setup scripts)
+# --project: install into <dir>/.claude to commit with the project (for cloud sessions)
 PROFILE="standard"
 INSTALL_HOOKS=0
+ASSUME_YES=0
+PROJECT_DIR=""
 PREV_ARG=""
 for arg in "$@"; do
   if [ "$PREV_ARG" = "--profile" ]; then
     PROFILE="$arg"
   fi
+  if [ "$PREV_ARG" = "--project" ]; then
+    PROJECT_DIR="$arg"
+  fi
   case "$arg" in
+    --yes|--non-interactive)
+      ASSUME_YES=1
+      ;;
+    --project=*)
+      PROJECT_DIR="${arg#*=}"
+      ;;
     --profile=minimal|--profile=standard|--profile=full)
       PROFILE="${arg#*=}"
       ;;
@@ -43,6 +56,18 @@ for arg in "$@"; do
       ;;
   esac
   PREV_ARG="$arg"
+done
+
+# --project needs a directory; never fall through to a global install
+for arg in "$@"; do
+  case "$arg" in
+    --project|--project=*)
+      if [ -z "$PROJECT_DIR" ] || [ "${PROJECT_DIR#--}" != "$PROJECT_DIR" ]; then
+        echo -e "${RED}❌ --project needs a directory${RESET}"
+        exit 1
+      fi
+      ;;
+  esac
 done
 
 # Validate profile value
@@ -85,6 +110,34 @@ else
   echo -e "  ${GREEN}✅ Downloaded${RESET}"
 fi
 echo ""
+
+# ─── Project mode: stage a normal install, then copy it into the repo ──
+if [ -n "$PROJECT_DIR" ]; then
+  if ! command -v node &>/dev/null; then
+    echo -e "${RED}❌ --project needs Node.js 18+${RESET}"; exit 1
+  fi
+  if [ ! -d "$PROJECT_DIR" ]; then
+    echo -e "${RED}❌ Not a directory: $PROJECT_DIR${RESET}"; exit 1
+  fi
+  PROJECT_DIR="$(cd "$PROJECT_DIR" && pwd)"
+  if [ "$PROJECT_DIR" = "$(cd "$HOME" && pwd)" ] || [ "$PROJECT_DIR" = "$(cd "$SOURCE_DIR" && pwd)" ]; then
+    echo -e "${RED}❌ --project must be a project folder, not your home or the DevStarter repo${RESET}"; exit 1
+  fi
+  STAGE="$TMP_DIR/stage"
+  mkdir -p "$STAGE"
+  HOME="$STAGE" AI_PROVIDER=claude bash "$SOURCE_DIR/install.sh" --yes --profile "$PROFILE" >/dev/null
+  node "$SOURCE_DIR/scripts/devstarter-install-project.js" "$STAGE/.claude" "$PROJECT_DIR"
+  if [ "$INSTALL_HOOKS" = "1" ]; then
+    # $CLAUDE_PROJECT_DIR stays literal: Claude Code expands it when the hook runs
+    node "$SOURCE_DIR/scripts/install-hooks.js" '$CLAUDE_PROJECT_DIR/.claude/scripts/hooks' \
+      "$PROJECT_DIR/.claude/settings.json" "$SOURCE_DIR/templates/hooks/hooks.json"
+  fi
+  rm -rf "$TMP_DIR"
+  echo ""
+  echo -e "  Next: review and commit ${CYAN}.claude/${RESET} in your project."
+  echo -e "  Then in Claude Code: ${CYAN}Read .claude/devstarter-menu.md and help me get started${RESET}"
+  exit 0
+fi
 
 # ─── Resolve install dir (provider-aware) ────────────
 # AI_PROVIDER unset/claude → $HOME/.claude (unchanged). Else → $HOME/.<provider>.
@@ -194,6 +247,7 @@ mkdir -p "$CLAUDE_DIR/scripts/hooks"
 cp -r "$SOURCE_DIR/scripts/"*.sh "$CLAUDE_DIR/scripts/" 2>/dev/null || true
 cp "$SOURCE_DIR/scripts/install-hooks.js" "$CLAUDE_DIR/scripts/" 2>/dev/null || true
 cp "$SOURCE_DIR/scripts/uninstall-hooks.js" "$CLAUDE_DIR/scripts/" 2>/dev/null || true
+cp "$SOURCE_DIR/scripts/devstarter-ui-check.js" "$CLAUDE_DIR/scripts/" 2>/dev/null || true
 cp "$SOURCE_DIR/scripts/hooks/"*.js "$CLAUDE_DIR/scripts/hooks/" 2>/dev/null || true
 
 # Copy root files (never overwrite .env if exists)
@@ -274,7 +328,11 @@ echo ""
 chmod +x "$CLAUDE_DIR/setup.sh"
 
 # Run setup (asks GitHub, Notion, Profile, Permissions)
-bash "$CLAUDE_DIR/setup.sh"
+if [ "$ASSUME_YES" = "1" ]; then
+  echo -e "  ${YELLOW}Skipped (--yes). Run later: bash ${CLAUDE_DIR}/setup.sh${RESET}"
+else
+  bash "$CLAUDE_DIR/setup.sh"
+fi
 
 # ─── Cleanup temp directory ──────────────────────────
 if [ -d "$TMP_DIR/dev-starter" ]; then
@@ -296,10 +354,10 @@ if [ "$DEVSTARTER_PROVIDER" = "claude" ]; then
   echo -e "  ${CYAN}bash install.sh --hooks${RESET}"
   echo ""
   fi
-  echo -e "  ${YELLOW}Optional: the /devstarter-understand* commands (analyze codebase → knowledge graph)${RESET}"
-  echo -e "  ${YELLOW}delegate to the Understand-Anything plugin. Install it once:${RESET}"
-  echo -e "  ${CYAN}/plugin marketplace add Lum1104/Understand-Anything${RESET}"
-  echo -e "  ${CYAN}/plugin install understand-anything${RESET}"
+  echo -e "  ${YELLOW}Recommended for UI work — install these design skills once, inside Claude Code:${RESET}"
+  echo -e "  ${CYAN}/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill${RESET}"
+  echo -e "  ${CYAN}/plugin install ui-ux-pro-max@ui-ux-pro-max-skill${RESET}"
+  echo -e "  ${CYAN}/plugin install frontend-design@claude-plugins-official${RESET}"
   echo ""
 else
   echo -e "  To start with ${YELLOW}${DEVSTARTER_PROVIDER}${RESET}:"

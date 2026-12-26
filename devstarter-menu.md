@@ -31,6 +31,7 @@ Show this menu and ask ONE question:
   6. 📄 Document (generate / regenerate a doc)
   7. 🏃 Sprint Planning
   8. 📦 Dependency Update
+  37. 🌙 Overnight Bug Loop — `/devstarter-overnight`
 
 ── TEAM ───────────────────────────────────────
   9. 👤 Onboard New Member
@@ -58,6 +59,7 @@ Show this menu and ask ONE question:
   22. 🩺 Doctor (health check)
   23. 🔍 Review (PR / branch / current changes)
   24. 🐛 Debug (senior dev problem analysis)
+  38. 🖥️  UI Check (web / mobile screens) — `/devstarter-ui-check`
   29. 🔄 Update DevStarter — `/devstarter-update` or `bash ~/.claude/update.sh`
   30. 🔌 MCP Setup — `/devstarter-mcp`
 
@@ -144,3 +146,5 @@ Route to correct file:
 | 34 | `~/.claude/skills/devstarter-bug-postmortem/SKILL.md` (direct-invoke) |
 | 35 | `~/.claude/skills/devstarter-scrutinize/SKILL.md` (direct-invoke) |
 | 36 | `~/.claude/skills/devstarter-management-talk/SKILL.md` (direct-invoke) |
+| 37 | `~/.claude/sdlc/devstarter-overnight.md` |
+| 38 | `~/.claude/sdlc/devstarter-ui-check.md` |

@@ -376,8 +376,12 @@ Read current file from disk, then add:
 - **Add Revision History row:** CR ID, date, type=ADD, description of endpoints added
 
 ### Step A3.5 — Update docs/prototype/index.html (if A-Q6 = 1 or 2)
+Follow `~/.claude/sdlc/devstarter-design-standard.md`. Reuse the existing theme and art direction
+(no new Art Direction gate unless the user asks for a redesign). If the theme, rules or component
+library do not exist yet, create them from the current UI first.
+
 Read current file from disk, then add:
-- New screen wireframes or component specs
+- Mockup screens for the feature, plus any new component in `components.html` and new rule in `docs/uxui.html`
 - Updated navigation flow
 - **Add Revision History row:** CR ID, date, type=ADD, description of screens added
 
@@ -644,7 +648,8 @@ When user types "manual":
 2. Proceed to A-PHASE 5 with normal per-task flow
 
 ⚠️ AUTOPILOT in A-PHASE 5: If `autopilot_mode=true` — no announcements between tasks,
-no per-task stops, silent blocker handling (fix and continue), silent cron resume.
+no per-task stops, blocker handling per
+"Autopilot Mode" in devstarter-agent-base.md, silent cron resume.
 Increment `autopilot_tasks_done` by 1 after each task.
 Next human interaction: Gate A4 only.
 

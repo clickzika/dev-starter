@@ -1,5 +1,38 @@
 # Changelog
 
+## v7.1.0 — Safer unattended runs, UX/UI standard, screen check, cloud install (2026-12-26)
+
+### Added
+- `templates/intake/devstarter-intake-design.md`: full or quick UX/UI questionnaire with design-rule checks, producing `docs/design-brief.md` (replaces the five questions Q22–Q26)
+- `install.sh --project <dir>`: install into the project's `.claude/` for cloud sessions; `--yes` skips the setup wizard
+- `/devstarter-ui-check` + `scripts/devstarter-ui-check.js`: captures web, Android and iOS Simulator screens, measures UI problems, then UX/UI review
+- `sdlc/devstarter-design-standard.md`: theme, design rules, component design and mockup screens are required for any UI; Art Direction gate; rules against the generic AI look; uses `ui-ux-pro-max` and `frontend-design` skills when installed
+- `install.sh` suggests those two plugins (replaces the leftover Understand-Anything hint)
+- `/devstarter-overnight`: unattended bug-fix loop (reproduce → fix → test → PR), one gate before the run, morning HTML report, never merges
+- `review.core_paths` config: PRs list core files touched, and agents do not approve them
+- `pre-bash-guard.js` hook: denies reboot, root/home wipe and force push; asks before push to main, production deploy, destroy/drop
+- Orchestrator Rule, "read code directly first" rule and `memory/lessons.md` convention in `devstarter-agent-base.md`
+- `--hooks` sets `CLAUDE_CODE_AUTO_COMPACT_WINDOW=400000` when unset
+
+### Changed
+- `pre-compact.js` tells the compaction summary what to keep
+- Autopilot no longer guesses on risky ambiguity or merge conflicts; it blocks the task after 3 failed attempts
+- `setup.sh` no longer auto-allows `rm`, `curl`, `docker`, `docker-compose` (existing entries in your `settings.json` are not removed)
+- `publish.sh` excludes `settings.json`, `settings.local.json` and `New folder.zip` from the public release
+- Removed personal files from the repo: `settings.json`, `settings.local.json`, `New folder.zip` (now ignored)
+
+### Fixed
+- `session-start.js` now reads the checkpoint keys that workflows actually write (`next_task`, `completed_tasks`, `current_task`)
+- `uninstall-hooks.js` now removes the branch guard hook
+
+### Not yet validated
+- `/devstarter-overnight`, the design intake and the Art Direction gate have not been run in a live session
+- `/devstarter-ui-check` on a real Android device, iOS Simulator, `--login`, `--channel` and Windows (Android was tested with a stand-in `adb`)
+- `install.sh --project` in a real cloud session and on Windows
+- Hooks inside a live Claude Code session
+
+---
+
 ## v7.0.0 — Remove Obsidian Knowledge Vault + Understand-Anything Integration (2026-06-09)
 
 Removes two optional integration layers that required external tools most users don't have. DevStarter is now fully self-contained with 36 commands (down from 46), no external dependency requirements, and no silent no-op steps in core workflows.

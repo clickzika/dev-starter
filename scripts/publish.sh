@@ -11,8 +11,8 @@
 #   origin  → dev-starter-dev.git  (full dev repo)
 #   release → dev-starter.git      (public release repo)
 #
-# Folders excluded from the public release:
-EXCLUDE_FROM_RELEASE=("docs" "memory")
+# Top-level folders and files excluded from the public release:
+EXCLUDE_FROM_RELEASE=("docs" "memory" "settings.json" "settings.local.json" "New folder.zip")
 # ─────────────────────────────────────────────────────
 
 set -euo pipefail
@@ -138,18 +138,18 @@ else
 fi
 
 # Overlay all top-level items from local main, skipping excluded folders
-for ITEM in $(git ls-tree --name-only main); do
+git ls-tree --name-only main | while IFS= read -r ITEM; do
   SKIP=false
   for EXCLUDE in "${EXCLUDE_FROM_RELEASE[@]}"; do
     [ "$ITEM" = "$EXCLUDE" ] && SKIP=true && break
   done
-  [ "$SKIP" = "false" ] && git checkout main -- "$ITEM"
+  if [ "$SKIP" = "false" ]; then git checkout main -- "$ITEM"; fi
 done
 
 # Safety: strip excluded folders if they appeared
 for FOLDER in "${EXCLUDE_FROM_RELEASE[@]}"; do
   git rm -r --cached "$FOLDER" > /dev/null 2>&1 || true
-  echo -e "  Excluded: $FOLDER/"
+  echo -e "  Excluded: $FOLDER"
 done
 
 # Remove files/dirs that exist in _release_clean but NOT in current main

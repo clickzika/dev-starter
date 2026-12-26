@@ -30,3 +30,8 @@ memory/debug-*.md
 # Local statusline (personal, not project)
 statusline.sh
 statusline-command.sh
+
+# Personal files — never commit
+/settings.json
+/settings.local.json
+/New folder.zip

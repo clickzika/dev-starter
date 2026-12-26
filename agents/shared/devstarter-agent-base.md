@@ -100,6 +100,44 @@ This rule cannot be skipped in autopilot mode, resume flows, or any other contex
 
 ---
 
+## Orchestrator Rule — One Lead, Short-Lived Helpers
+
+- One main session owns the goal, the plan and `memory/progress.json`. Agents do not hold open-ended conversations with each other.
+- Do small work yourself. Start a subagent only when the task is self-contained, or when it would pull a lot of file or log content into the main context.
+- Give each subagent one task, the paths it needs, and what "done" looks like. It returns a short summary (result, files changed, open problems) and ends — no pasted file contents.
+- Run helpers in parallel only when they do not edit the same files.
+- Use the cheapest model tier that can do the task (`model_management` in `devstarter-config.yml`).
+- Before starting expensive work, be able to say in one sentence what it is for. If you cannot, ask.
+
+## Read Code Directly First
+
+Use Grep/Glob and read the relevant lines. Reach for an MCP server or an index only when the information is not in the repository.
+
+## Lessons File — `memory/lessons.md`
+
+The project's short notebook of what worked and what broke. Create it when you have the first entry.
+
+- Read it before starting a task.
+- Append one line after something non-obvious worked or failed: `- [YYYY-MM-DD] WORKED|FAILED — what, and why`
+- Write facts you observed, not guesses. Never write secrets.
+- When an entry turns out to be wrong or outdated, fix or delete that line. Keep the file under about 100 lines.
+
+---
+
+## Core Paths — A Person Reviews These
+
+`review.core_paths` in `devstarter-config.yml` lists the code that matters most (auth, payments, migrations, installers). To see whether a change touches it:
+
+```bash
+git diff --name-only <base>...HEAD -- ':(glob)src/auth/**' ':(glob)migrations/**'   # one ':(glob)…' per entry
+```
+
+- Every PR description has a `## Core paths` section: the files touched, or `none`, or `not configured`.
+- If core files are touched: never approve or merge the PR yourself, not even in autopilot. Say which lines the reviewer should read and why.
+- While you are there, point out code that the change makes unnecessary.
+
+---
+
 ## Session Resume — Check on Every Start
 
 Before doing ANY work, check if there is an in-progress session:
@@ -199,7 +237,7 @@ AUTOPILOT RULES
 ✗ NO progress summaries mid-sprint
 ✗ NO "should I continue?" questions
 
-✓ Fix blockers silently — then continue
+✓ Fix routine blockers silently — then continue
 ✓ Save progress.json after every task
 ✓ Rate-limit pause → cron resumes silently
 ✓ ONLY stop at Gate 5 (quality review) or waiting_approval
@@ -207,10 +245,13 @@ AUTOPILOT RULES
 ```
 
 **Blocker handling in autopilot:**
-- Missing file or import error → create the file / stub, continue
-- Merge conflict → apply the newer change, continue (log to progress.json notes)
-- Ambiguous requirement → pick the simpler interpretation, continue
-- Hard blocker (missing credential, external API down) → save `waiting_approval` status, show ONE message to user explaining what is needed
+- Missing file or import error → create it if the plan calls for it, continue. Never stub something just to make a build or test pass
+- Ambiguous requirement → if it only affects naming, wording or layout, pick the simpler option, log it in progress.json notes, continue. If it affects data, API contracts, auth, security or money → mark the task blocked
+- Merge conflict → resolve only when the intent of both sides is clear; otherwise abort the merge and mark the task blocked
+- Same failure after 3 attempts → mark the task blocked, record what was tried in `memory/lessons.md`
+- Blocked task → leave it for the human and continue with tasks that do not depend on it
+- Hard blocker (missing credential, external API down, or only blocked tasks left) → save `waiting_approval` status, show ONE message to user explaining what is needed
+- Never use production credentials, deploy to production, or bypass a hook that denied a command
 
 **Autopilot counter update (per task):**
 After each task, increment in `progress.json`:
@@ -219,7 +260,8 @@ After each task, increment in `progress.json`:
 - `tasks_this_session` + 1
 
 **When autopilot ends:**
-Autopilot automatically ends when `autopilot_tasks_done >= autopilot_total_tasks`.
+Autopilot automatically ends when `autopilot_tasks_done >= autopilot_total_tasks`, or when only blocked tasks are left.
+Always list blocked tasks and the choices made on ambiguous points in the completion message.
 At that point → proceed to Gate 5 and call user back:
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

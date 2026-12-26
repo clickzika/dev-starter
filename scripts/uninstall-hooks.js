@@ -33,6 +33,13 @@ function main() {
     process.exit(0);
   }
 
+  // Remove the env default added by install-hooks.js, unless the user changed it
+  if (settings.env && settings.env.CLAUDE_CODE_AUTO_COMPACT_WINDOW === '400000') {
+    delete settings.env.CLAUDE_CODE_AUTO_COMPACT_WINDOW;
+    if (Object.keys(settings.env).length === 0) delete settings.env;
+    fs.writeFileSync(settingsPath, JSON.stringify(settings, null, 2) + '\n', 'utf8');
+  }
+
   if (!settings.hooks || typeof settings.hooks !== 'object') {
     console.log('No hooks found in settings.json — nothing to remove.');
     process.exit(0);
@@ -51,6 +58,8 @@ function main() {
           // DevStarter hooks reference scripts/hooks/ with devstarter- prefix
           const isDevStarter = cmd.includes('scripts/hooks/') &&
             (cmd.includes('session-start') ||
+             cmd.includes('pre-bash-guard') ||
+             cmd.includes('pre-edit-branch-guard') ||
              cmd.includes('pre-compact') ||
              cmd.includes('post-edit-accumulator') ||
              cmd.includes('stop-format-typecheck') ||

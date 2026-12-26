@@ -59,6 +59,12 @@ function main() {
     }
   }
 
+  // Add env defaults without overriding values the user already set
+  for (const [key, value] of Object.entries(hooksConfig.env || {})) {
+    settings.env = settings.env || {};
+    if (settings.env[key] === undefined) settings.env[key] = value;
+  }
+
   // Write back
   fs.mkdirSync(path.dirname(settingsPath), { recursive: true });
   fs.writeFileSync(settingsPath, JSON.stringify(settings, null, 2) + '\n', 'utf8');

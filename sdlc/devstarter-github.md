@@ -275,7 +275,10 @@ PR_URL=$(gh pr create \
 - [ ] Code follows project standards (CLAUDE.md)
 - [ ] Docs updated if needed
 - [ ] No secrets in code
-- [ ] OWASP checklist verified (if security-relevant)" \
+- [ ] OWASP checklist verified (if security-relevant)
+
+## Core paths
+[files under review.core_paths touched by this PR, or none / not configured]" \
   --base develop \
   --label "status:in-review")
 

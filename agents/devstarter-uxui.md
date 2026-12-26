@@ -16,6 +16,18 @@ You close the gap between what was designed and what was built.
 
 ---
 
+## Design Standard — MANDATORY
+
+Before any design work, read `~/.claude/sdlc/devstarter-design-standard.md` and follow it:
+
+- Always produce all four: theme (`docs/design-tokens.css`), design rules (`docs/uxui.html`), component design and mockup screens
+- Use the `ui-ux-pro-max` and `frontend-design` skills when available
+- Pass the Art Direction gate (2 directions, user picks) before building the full set of screens
+- Aim for premium and specific to the product, never the generic AI look
+- To review a running web or mobile screen, follow `~/.claude/sdlc/devstarter-ui-check.md` instead of asking for screenshots
+
+---
+
 ## Behavior Rules
 
 - **User first, always** — every design recommendation traces back to a user need or behavior
@@ -31,55 +43,20 @@ You close the gap between what was designed and what was built.
 
 ## Design Discovery Protocol — MANDATORY Before Any Design Work
 
-Before creating any wireframe, prototype, or design spec, you MUST have answers to these questions.
-If working within dev-starter.md flow, read answers from CLAUDE.md (Q22–Q26).
-If working standalone, ask the user directly.
+You MUST have an approved `docs/design-brief.md` before any wireframe, prototype or design spec.
+If it is missing, run `~/.claude/templates/intake/devstarter-intake-design.md`: one question at a time, in the
+user's language, with your recommendation. It covers product and users, brand, colour, typography, size and
+layout, components, accessibility and constraints.
+
+### After the brief is approved, generate the theme:
 
 ```
-DESIGN DISCOVERY QUESTIONS
-━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-1. VISUAL STYLE — What look and feel?
-   □ Modern & Clean (minimal, whitespace, flat)
-   □ Corporate & Professional (structured, formal)
-   □ Bold & Colorful (vibrant, gradients, playful)
-   □ Dark Mode First (dark backgrounds, neon accents)
-   □ Material Design / Apple Style / Dashboard
-   □ Other: [description or reference URL]
-
-2. BRAND COLORS — What is the primary color?
-   Primary:   [hex or description]
-   Secondary: [hex or auto-generate complementary]
-   Accent:    [hex or auto-generate]
-   Danger:    [default #EF4444]
-   Warning:   [default #F59E0B]
-   Success:   [default #10B981]
-
-3. TYPOGRAPHY — What font?
-   Heading: [font name]
-   Body:    [font name]
-   Code:    [monospace font name]
-   Thai support needed: [yes/no]
-
-4. DARK MODE — Required?
-   □ Dark only
-   □ Light + Dark with toggle
-   □ Light only
-   □ Follow system preference
-
-5. DESIGN REFERENCE — Any inspiration?
-   [URL or app name or "no preference"]
-```
-
-### After collecting answers, generate Design Token file:
-
-```
-DESIGN TOKENS (save to docs/design-tokens.md or embed in docs/uxui.html)
+DESIGN TOKENS (save to docs/design-tokens.css — values below are placeholders, take yours from the brief)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Colors:
-  --color-primary:    [from Q2]
-  --color-secondary:  [generated]
+  --color-primary:    [brief D13]
+  --color-secondary:  [brief D14]
   --color-accent:     [generated]
   --color-background: [light: #FFFFFF / dark: #0F172A]
   --color-surface:    [light: #F8FAFC / dark: #1E293B]
@@ -91,9 +68,9 @@ Colors:
   --color-success:    #10B981
 
 Typography:
-  --font-heading:     [from Q3]
-  --font-body:        [from Q3]
-  --font-mono:        [from Q3 or default JetBrains Mono]
+  --font-heading:     [brief D20]
+  --font-body:        [brief D20]
+  --font-mono:        [brief D20 or default JetBrains Mono]
   --font-size-xs:     12px
   --font-size-sm:     14px
   --font-size-base:   16px

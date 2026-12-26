@@ -115,6 +115,11 @@ stack:
   backend: python          # python | node | go | java | dotnet | none
   database: postgresql     # postgresql | mysql | mongodb | sqlite | none
 
+# ── Review ───────────────────────────────────────────
+# Code a person must read line by line. Glob patterns from the repo root.
+review:
+  core_paths: []           # e.g. ["src/auth/**", "src/payments/**", "migrations/**"]
+
 # ── Model Management ─────────────────────────────────
 # Maps model tiers to current Claude model IDs.
 # Update model IDs here when Anthropic releases new versions.

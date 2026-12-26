@@ -10,6 +10,7 @@
 ---
 
 > **Instructions for Claude:**
+> Projects with a UI: design questions are in `devstarter-intake-design.md` — run it after this intake.
 > Read this template at the start of `/devstarter-new` (before Q0-VCS).
 > Present each section to the user ONE SECTION AT A TIME.
 > Fill in answers as the user responds.

@@ -1,6 +1,6 @@
 # DevStarter
 
-A complete development workflow system for **Claude Code** — and any other AI tool (Copilot, Gemini, ChatGPT, Cursor). Drop it into `~/.claude/` and get a full software team — 83 AI agents, 36 slash commands, 30 SDLC runbooks, 29 MCP server configs, 18 language rule sets, and battle-tested templates — ready to build any project from scratch.
+A complete development workflow system for **Claude Code** — and any other AI tool (Copilot, Gemini, ChatGPT, Cursor). Drop it into `~/.claude/` and get a full software team — 83 AI agents, 38 slash commands, 33 SDLC runbooks, 29 MCP server configs, 18 language rule sets, and battle-tested templates — ready to build any project from scratch.
 
 ## What's Inside
 
@@ -15,7 +15,7 @@ A complete development workflow system for **Claude Code** — and any other AI 
 │   ├── [12 build resolvers]        ← full profile
 │   └── [38 specialist agents]      ← full profile
 │
-├── skills/ (36 slash commands)
+├── skills/ (38 slash commands)
 │   ├── devstarter-new/SKILL.md
 │   ├── devstarter-change/SKILL.md
 │   ├── devstarter-debug/SKILL.md
@@ -59,7 +59,7 @@ A complete development workflow system for **Claude Code** — and any other AI 
 │   └── docs/                       ← HTML documentation templates
 │
 ├── scripts/
-│   ├── hooks/                      ← 5 Node.js lifecycle hooks
+│   ├── hooks/                      ← 7 Node.js lifecycle hooks
 │   │   ├── session-start.js        ← Load memory + progress on start
 │   │   ├── pre-compact.js          ← Log compaction events
 │   │   ├── post-edit-accumulator.js← Track edited files per session
@@ -219,17 +219,52 @@ Includes: GitHub, PostgreSQL, SQLite, MySQL, MongoDB, Redis, Brave Search, Puppe
 
 TypeScript · Python · Go · Rust · Java · C# · React · Flutter · Angular · Laravel · Kotlin · Swift · Dart · C++ · F# · Node.js · plus shared `common/` rules (security, performance, testing) and DevStarter contributor rules.
 
+## UI Design Standard
+
+Every project with a UI gets a theme, design rules, a component library and mockup screens before frontend code, with a choice between two art directions. See `sdlc/devstarter-design-standard.md`.
+
+Recommended skills, installed once inside Claude Code (third-party and Anthropic plugins, not bundled):
+
+```
+/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+/plugin install frontend-design@claude-plugins-official
+```
+
+## Check Screens Without Screenshots by Hand
+
+`/devstarter-ui-check http://localhost:3000` (or `android`, `ios`) captures the screens, measures contrast, colours, tap targets, overflow and errors, then reviews them. Web needs Playwright; Android needs `adb`; iOS Simulator needs macOS.
+
+## Use on Claude Code on the Web (Cloud)
+
+Cloud sessions do not see `~/.claude/` on your computer — only what is in the repository. Install into the project and commit it:
+
+```bash
+bash install.sh --project /path/to/your-project --hooks
+cd /path/to/your-project && git add .claude && git commit -m "chore: add DevStarter"
+```
+
+Run the same command again to update. Files you added under `.claude/` yourself are left alone. Language rules are not copied, so they do not load into every session. Personal files (`USER.md`, `.env`) are never copied.
+
+For unattended installs (CI, setup scripts) use `bash install.sh --yes` to skip the setup wizard.
+
 ## Lifecycle Hooks (optional)
 
 Install with `bash install.sh --hooks`. Requires Node.js 18+.
 
 | Hook | When | What it does |
 |------|------|-------------|
-| `session-start.js` | Claude Code opens | Loads `memory/progress.json` + memory index |
-| `pre-compact.js` | Context compaction | Logs event to `memory/compaction-log.txt` |
+| `pre-bash-guard.js` | Before a shell command | Denies reboot, root/home wipe, force push; asks before push to `main`, prod deploy, destroy/drop |
+| `pre-edit-branch-guard.js` | Before file edit/write | Blocks edits on protected branches |
+| `session-start.js` | Session start, and after compaction | Loads `memory/progress.json`, `memory/lessons.md` + memory index |
+| `pre-compact.js` | Context compaction | Logs the event and tells the summary what to keep |
 | `post-edit-accumulator.js` | After file edit/write | Tracks changed files for formatter |
 | `stop-format-typecheck.js` | Claude stops responding | Runs formatter + type-checker on changed files |
 | `stop-check-console-log.js` | Claude stops responding | Warns on leftover debug statements |
+
+`--hooks` also sets `CLAUDE_CODE_AUTO_COMPACT_WINDOW=400000` (only if you have not set it), so long sessions on 1M-context models compact at about 400K tokens.
+
+The command guard catches mistakes; it is not a security boundary. Keep production credentials off the machine that runs Claude.
 
 Hooks are self-contained (no external dependencies). Remove anytime: `bash ~/.claude/uninstall.sh --hooks-only`
 
@@ -319,7 +354,7 @@ Then: `bash ~/.codex/devstarter-invoke.sh menu` to list workflows as copy-paste 
 
 | Feature | Claude Code | Other AIs |
 |---------|-------------|-----------|
-| All 36 workflows | ✅ slash commands | ✅ Universal Prompt (copy-paste) |
+| All 38 workflows | ✅ slash commands | ✅ Universal Prompt (copy-paste) |
 | All 83 agents | ✅ `@agent-name` | ✅ paste agent file as context |
 | Gate-based approvals | ✅ automatic | ✅ AI stops and waits |
 | Hooks, MCP, slash commands | ✅ | ❌ Claude Code only |

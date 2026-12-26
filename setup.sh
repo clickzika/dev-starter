@@ -189,11 +189,11 @@ cat > "$TMP_D/perms.json" << 'PERMSEOF'
   "Bash(git *)", "Bash(gh *)", "Bash(mkdir *)",
   "Bash(cp *)", "Bash(mv *)", "Bash(cat *)",
   "Bash(ls *)", "Bash(find *)", "Bash(grep *)",
-  "Bash(curl *)", "Bash(echo *)", "Bash(rm *)",
+  "Bash(echo *)",
   "Bash(chmod *)", "Bash(wc *)", "Bash(head *)",
   "Bash(tail *)", "Bash(sed *)", "Bash(awk *)",
   "Bash(sort *)", "Bash(date *)", "Bash(pwd)",
-  "Bash(dotnet *)", "Bash(docker *)", "Bash(docker-compose *)",
+  "Bash(dotnet *)",
   "Read", "Write", "Edit"
 ]
 PERMSEOF

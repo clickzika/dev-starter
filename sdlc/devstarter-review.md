@@ -124,6 +124,8 @@ Files: [N changed]  Lines: +[N] -[N]
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
+**Core paths:** check the diff against `review.core_paths` (see "Core Paths" in `devstarter-agent-base.md`) and list the files hit above the verdict. If any are hit, the verdict is at most "needs human review" and the `approve` option is not offered.
+
 Use `AskUserQuestion` with:
 - question: "Code review complete. What would you like to do?"
 - options: ["approve", "post comments to PR", "fix blockers", "explain finding"]

@@ -795,46 +795,11 @@ After user describes:
 
 ---
 
-## PHASE 10 — Design Preferences (ask if Q4 includes UI — options 1-7)
+## PHASE 10 — Design Intake (ask if Q4 includes UI — options 1-7)
 
-**Q22. What visual style do you want?**
-1. Modern & Clean (minimal, lots of whitespace, flat design)
-2. Corporate & Professional (structured, formal, data-dense)
-3. Bold & Colorful (vibrant colors, gradients, playful)
-4. Dark Mode First (dark backgrounds, neon accents)
-5. Material Design (Google's design system)
-6. Apple/iOS Style (clean, rounded, subtle shadows)
-7. Dashboard / Admin Panel (data-heavy, charts, tables)
-8. Other (describe your preferred style)
-
----
-
-**Q23. What is the primary brand color?**
-(free text — e.g. "#3B82F6 blue", "red", "company brand color: #E94560", or "no preference")
-
----
-
-**Q24. What font style do you prefer?**
-1. System default (Inter / -apple-system / Segoe UI)
-2. Modern sans-serif (Inter, Plus Jakarta Sans, Outfit)
-3. Classic sans-serif (Roboto, Open Sans, Lato)
-4. Rounded friendly (Nunito, Quicksand, Comfortaa)
-5. Monospace / Developer feel (JetBrains Mono, Fira Code)
-6. Thai-optimized (Noto Sans Thai, IBM Plex Sans Thai, Sarabun)
-7. Other (specify font name)
-
----
-
-**Q25. Do you need dark mode?**
-1. Yes — dark mode only
-2. Yes — light + dark mode with toggle
-3. No — light mode only
-4. Follow system preference (auto)
-
----
-
-**Q26. Any design references or inspiration?**
-(free text — e.g. "like Notion's clean style", "like Stripe dashboard", URL to reference site, or "no preference")
+Run `~/.claude/templates/intake/devstarter-intake-design.md` as `@devstarter-uxui`: offer full or quick mode,
+one question at a time, then approve `docs/design-brief.md`. It fills Q22–Q26:
+Q22 visual style · Q23 brand colour · Q24 fonts · Q25 dark mode · Q26 references.
 
 ---
 
